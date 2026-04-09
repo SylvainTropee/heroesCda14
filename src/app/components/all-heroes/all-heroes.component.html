@@ -1,0 +1,8 @@
+<div>
+  <button (click)="addHeroes()">Charger les héros !</button>
+</div>
+<div class="heroes">
+  @for (hero of heroes; track $index) {
+    <img [src]="hero.image" alt="{{hero.name}}">
+  }
+</div>
