@@ -1,12 +1,12 @@
-@if (hero) {
-  <div>
-    <p>{{ hero.name }}</p>
-    <div><img [src]="hero.images.sm" alt="{{ hero.name }}"></div>
-  </div>
-} @else {
-  <p>
-    Héros inconnu ! :)
-  </p>
+@if (hero$ | async; as hero) {
+    <div>
+      <p>{{ hero.name }}</p>
+      <div><img [src]="hero.image" alt="{{ hero.name }}"></div>
+    </div>
+  } @else {
+    <p>
+      Héros inconnu ! :)
+    </p>
 }
 
 
