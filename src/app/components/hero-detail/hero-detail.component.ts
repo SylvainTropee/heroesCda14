@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {Component} from '@angular/core';
+import {ActivatedRoute} from "@angular/router";
+import {HeroService} from "../../services/hero.service";
+import {Hero} from "../../models/hero";
 
 @Component({
   selector: 'app-hero-detail',
@@ -8,5 +11,16 @@ import { Component } from '@angular/core';
   styleUrl: './hero-detail.component.css'
 })
 export class HeroDetailComponent {
+
+  public id: string | null;
+  public hero: Hero | undefined;
+
+  constructor(private route: ActivatedRoute, private heroService: HeroService) {
+    this.id = this.route.snapshot.paramMap.get('id')
+    if (this.id) {
+      this.hero = this.heroService.getHeroById(+this.id)
+    }
+  }
+
 
 }
